@@ -2,7 +2,7 @@
 // The line below is the whole entry: one sentence, no filler, deterministic output.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line = `Production and staging share one database, kept apart by a boolean called is_real that defaults to true — and nobody remembers who set it.`;
+const line = `The deploy script is a bash file named final_v2_REAL.sh that only one engineer ever understood, and he left in March.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
