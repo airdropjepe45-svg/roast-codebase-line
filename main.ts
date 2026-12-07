@@ -1,9 +1,10 @@
-// Entry for the make.fun one-line bounty: writes a single line to /output/entry.txt.
-// The line below is the whole entry: one sentence, no filler, deterministic output.
-import { mkdirSync, writeFileSync } from "node:fs";
+// One-line roast entry for make.fun: writes one deterministic roast line to /output/entry.txt.
+// The roast itself lives in `roast` below; nothing else is output.
+import * as fs from "node:fs";
 
-const line = `The deploy script is a bash file named final_v2_REAL.sh that only one engineer ever understood, and he left in March.`;
+const roast =
+  "The deploy script is a bash file named final_v2_REAL.sh that only one engineer ever understood, and he left in March.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, line, "utf8");
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(dir, { recursive: true });
+fs.writeFileSync(`${dir}/entry.txt`, roast, "utf8");
